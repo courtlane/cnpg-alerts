@@ -25,6 +25,8 @@ jobs:
         go install "github.com/google/go-jsonnet/cmd/jsonnet-lint@${JSONNET_VERSION}"
     # promtool runs from the Docker image pinned in the Makefile.
     - run: make test
+    - name: Check rendered rules are up to date
+      run: make check-build
     - uses: actions/upload-artifact@v7
       with:
         name: rules

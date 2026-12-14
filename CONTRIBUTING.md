@@ -16,10 +16,16 @@
 
 ## Changing a rule
 
-1. Edit the jsonnet in `alerts/`. Do not edit anything in `build/`, it is rendered and not committed.
+1. Edit the jsonnet in `alerts/`. Do not edit anything in `build/` by hand, it is rendered from the jsonnet.
 2. Run `make fmt` to format the jsonnet.
 3. Run `make test`. It checks the formatting, lints, renders the rule files into `build/` and runs
    `promtool check rules`.
+4. Run `make build` and commit the changes in `build/` together with the jsonnet. Render with go-jsonnet v0.22.0,
+   other versions can format the YAML differently.
+
+The rendered files in `build/` are committed, so the pull request shows the resulting rules. CI runs
+`make check-build`, which renders the rules again and fails if `build/` differs from the commit: changed, deleted or
+new uncommitted files. You can run it locally after committing.
 
 Rules must be valid PromQL and must not contain a namespace, pod name or cluster name.
 
