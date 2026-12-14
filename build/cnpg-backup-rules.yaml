@@ -1,0 +1,28 @@
+groups:
+- name: "cloudnative-pg/cnpg-backup"
+  rules:
+  - alert: "CNPGBarmanBackupTooOld"
+    annotations:
+      description: "The newest successful backup for job {{ $labels.job }} is {{ printf \"%.2f\" $value }} hours old, older than 28 hours."
+      summary: "CloudNativePG backup too old"
+    expr: |
+      (time() - max by (job, namespace) (
+        barman_cloud_cloudnative_pg_io_last_available_backup_timestamp
+      )) / 3600 > 28
+    for: "10m"
+    labels:
+      severity: "critical"
+  - alert: "CNPGBarmanRecentBackupFailed"
+    annotations:
+      description: "A backup failure occurred for job {{ $labels.job }} (namespace {{ $labels.namespace }})."
+      summary: "CloudNativePG recent backup failed"
+    expr: |
+      max by (job, namespace, prometheus) (
+        barman_cloud_cloudnative_pg_io_last_failed_backup_timestamp
+      ) >
+      max by (job, namespace, prometheus) (
+        barman_cloud_cloudnative_pg_io_last_available_backup_timestamp
+      )
+    for: "10m"
+    labels:
+      severity: "critical"

@@ -33,6 +33,9 @@ make build
 This needs `jsonnet` and writes two files per alert group into `build/`: `<group>-prometheusrule.yaml` and
 `<group>-rules.yaml` (a plain rule file).
 
+To read the rules on GitHub, open [`build/`](build/). The files there are rendered from the current `main` and can
+differ from the latest release.
+
 ## Requirements
 
 | Alerts | Metrics from |
